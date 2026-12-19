@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Lead Agent — Travel Demo by Varun</title>
+<meta name="description" content="Demo: WhatsApp enquiries answered instantly, leads in a dashboard, one daily report for the owner.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f4efe6;color:#17231d}
+header{padding:28px 5vw 8px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+h1{font-family:"Bricolage Grotesque";font-size:clamp(30px,5vw,54px);line-height:1.02;margin:6px 0}
+.eyebrow{letter-spacing:.14em;font-size:12px;font-weight:700;color:#0b6b4f;text-transform:uppercase}
+.sub{max-width:640px;color:#4b5a51;font-size:17px}
+.badge{background:#17231d;color:#fff;padding:10px 14px;border-radius:999px;font-weight:600;font-size:14px}
+main{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:22px;padding:22px 5vw 40px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e2d9c8;border-radius:22px;box-shadow:0 14px 40px rgba(23,35,29,.08);overflow:hidden}
+.phone-head{background:#075e54;color:#fff;padding:16px 18px;display:flex;gap:12px;align-items:center}
+.avatar{width:42px;height:42px;border-radius:50%;background:#f2c94c;color:#17231d;display:grid;place-items:center;font-weight:800}
+.phone-head b{display:block}.phone-head span{font-size:13px;opacity:.85}
+.chat{height:460px;overflow:auto;padding:18px;background:#e7dfd3;background-image:radial-gradient(#d8cdbb 1px,transparent 1px);background-size:18px 18px}
+.msg{max-width:82%;padding:10px 12px;border-radius:14px;margin:8px 0;font-size:15px;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.12);white-space:pre-line}
+.in{background:#fff;border-top-left-radius:4px}.out{background:#d9fdd3;margin-left:auto;border-top-right-radius:4px}
+.time{display:block;text-align:right;font-size:11px;color:#667781;margin-top:4px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:14px;background:#fff;border-top:1px solid #eee}
+button{border:1px solid #0b6b4f;color:#0b6b4f;background:#fff;border-radius:999px;padding:9px 13px;font-weight:600;cursor:pointer}
+button:hover{background:#0b6b4f;color:#fff}button.primary{background:#0b6b4f;color:#fff}
+.panel{padding:22px}.panel h2{font-family:"Bricolage Grotesque";margin:0 0 4px;font-size:28px}
+.muted{color:#617067}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#f7f3ea;border-radius:16px;padding:16px}.stat b{font-size:30px;display:block}.stat span{font-size:13px;color:#617067}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #eee6d8}
+.pill{padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700}.new{background:#dcf5e8;color:#075e54}.pending{background:#fff0c2;color:#7a5a00}.booked{background:#dbeafe;color:#1d4ed8}
+.report{background:#17231d;color:#f4efe6;border-radius:18px;padding:20px;margin-top:20px}
+.report h3{margin:0 0 10px;font-family:"Bricolage Grotesque";font-size:22px}.report li{margin:7px 0}
+.offer{margin:0 5vw 44px;background:#0b6b4f;color:#fff;border-radius:24px;padding:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.offer h2{font-family:"Bricolage Grotesque";font-size:32px;margin:0 0 6px}.offer a{background:#fff;color:#075e54;padding:13px 18px;border-radius:999px;font-weight:800;text-decoration:none}
+footer{padding:0 5vw 30px;color:#617067;font-size:14px}
+.typing{font-style:italic;color:#52635a}
+</style></head><body>
+<header><div><div class="eyebrow">Live demo · Travel businesses</div>
+<h1>WhatsApp enquiries,<br>answered in seconds.</h1>
+<p class="sub">Try the customer chat on the left. Every enquiry becomes a lead on the right, and the owner gets one clear report each morning. No app for customers to install.</p></div>
+<div class="badge">Demo by Varun · varuntej.in</div></header>
+
+<main>
+<section class="card" aria-label="WhatsApp chat demo">
+<div class="phone-head"><div class="avatar">MT</div><div><b>Mysuru Travels</b><span>online · replies instantly</span></div></div>
+<div class="chat" id="chat"></div>
+<div class="quick" id="quick"></div>
+</section>
+
+<section>
+<div class="card panel">
+<h2>Owner dashboard</h2><p class="muted">Today · <span id="today"></span> · leads captured automatically from WhatsApp</p>
+<div class="stats">
+<div class="stat"><b id="sLeads">3</b><span>New leads</span></div>
+<div class="stat"><b id="sPending">2</b><span>Follow-ups pending</span></div>
+<div class="stat"><b id="sBooked">1</b><span>Bookings confirmed</span></div>
+<div class="stat"><b>8s</b><span>Avg. first reply</span></div>
+</div>
+<div style="overflow:auto"><table><thead><tr><th>Customer</th><th>Trip</th><th>Date</th><th>Status</th></tr></thead>
+<tbody id="leads"></tbody></table></div>
+
+<div class="report"><h3>☀️ Daily owner report · 8:00 AM</h3>
+<ul id="report">
+<li><b id="rLeads">3 new leads</b> came in yesterday — none left unanswered.</li>
+<li>2 follow-ups pending: Hampi package, airport cab.</li>
+<li>1 booking confirmed: Lepakshi day trip.</li>
+<li>Most asked route: Bangalore → Mysore.</li>
+</ul></div>
+</div>
+</section>
+</main>
+
+<section class="offer"><div><h2>Want this for your business?</h2>
+<p>Setup $499 · then $299–$499/month. Website fix + WhatsApp agent + lead dashboard + daily report, maintained for you.</p></div>
+<a href="https://varuntej.in" target="_blank" rel="noopener">Talk to Varun →</a></section>
+<footer>Demo only — sample business and sample leads. No real WhatsApp messages are sent from this page.</footer>
+
+<script>
+const chat=document.getElementById('chat'),quick=document.getElementById('quick');
+document.getElementById('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+let leads=[
+{name:'Priya S.',trip:'Bangalore → Mysore · 4 people',date:'Tomorrow',status:'new'},
+{name:'Rahul K.',trip:'Hampi 3-day package',date:'20 Dec',status:'pending'},
+{name:'Anita M.',trip:'Lepakshi day trip',date:'21 Dec',status:'booked'}];
+function renderLeads(){
+ document.getElementById('leads').innerHTML=leads.map(l=>`<tr><td><b>${l.name}</b></td><td>${l.trip}</td><td>${l.date}</td><td><span class="pill ${l.status}">${l.status}</span></td></tr>`).join('');
+ const n=leads.length,p=leads.filter(l=>l.status==='pending').length,b=leads.filter(l=>l.status==='booked').length;
+ sLeads.textContent=n;sPending.textContent=p;sBooked.textContent=b;
+ rLeads.textContent=n+' new leads';
+}
+function add(text,dir='in'){const d=document.createElement('div');d.className='msg '+dir;
+ d.innerHTML=text.replace(/\n/g,'<br>')+'<span class="time">'+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+(dir==='out'?' ✓✓':'')+'</span>';
+ chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function bot(text,delay=900){const t=add('<span class="typing">typing…</span>','in');
+ return new Promise(r=>setTimeout(()=>{t.remove();add(text,'in');r()},delay));}
+function setQuick(opts){quick.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');
+ b.textContent=o.label;if(o.primary)b.className='primary';b.onclick=()=>{quick.innerHTML='';o.go()};quick.appendChild(b);});}
+
+let step=0,route='';
+async function start(){chat.innerHTML='';step=0;
+ await bot('Hello! 👋 Welcome to Mysuru Travels.\nTell me where you want to go, and I will share options right away.',600);
+ setQuick([
+  {label:'🚗 Cab Bangalore → Mysore',primary:true,go:()=>trip('Bangalore → Mysore')},
+  {label:'🏛️ Hampi package',go:()=>trip('Hampi package')},
+  {label:'✈️ Airport cab',go:()=>trip('Airport cab')}]);
+}
+async function trip(r){route=r;add('Need '+r+', tomorrow, 4 people','out');
+ await bot('Great choice. For tomorrow, 4 people, here are your options:\n\n🚗 Sedan — ₹5,000\n🚙 Ertiga (6-seater) — ₹7,499\n✨ Innova Crysta — ₹9,499\n\nToll & parking extra. Pickup time?');
+ setQuick([{label:'Pickup 6:00 AM',primary:true,go:()=>confirm('6:00 AM')},
+ {label:'Pickup 9:00 AM',go:()=>confirm('9:00 AM')},
+ {label:'Different date',go:async()=>{add('Different date','out');await bot('No problem — share your date and I will check availability instantly.');setQuick([{label:'↺ Restart demo',go:start}]);}}]);
+}
+async function confirm(time){add('Pickup '+time+', Sedan please','out');
+ await bot('Done ✅ Sedan booked for tomorrow, pickup '+time+'.\n\nOur team will confirm your driver details on this chat shortly. Anything else?');
+ leads.unshift({name:'You (demo)',trip:route+' · Sedan',date:'Tomorrow '+time,status:'booked'});renderLeads();
+ await bot('👆 See the dashboard — your enquiry is already saved as a lead, and it will appear in the owner’s 8 AM report.',700);
+ setQuick([{label:'↺ Try again',primary:true,go:start}]);
+}
+renderLeads();start();
+</script></body></html>
